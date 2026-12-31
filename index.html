@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CPU Control Limits — Interactive SPC Telemetry</title>
+  <meta name="description" content="Radial multi-core CPU telemetry waveform checked live against Statistical Process Control μ ± kσ limits." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="eyebrow">LAB-01 / SYSTEMS &amp; STATS</span>
+      <h1>CPU Control Limits</h1>
+    </div>
+    <div class="actions">
+      <button id="themeBtn" type="button" class="btn">Day mode</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <canvas id="scene" aria-label="Interactive radial CPU control limits visualization"></canvas>
+    <div class="hud">
+      <div class="stat"><span class="k">CONTROL LIMIT</span><span id="statLimit" class="v accent">μ ± 3.0σ</span></div>
+      <div class="stat"><span class="k">PEAK EXCURSION</span><span id="statPeak" class="v">+0.00σ</span></div>
+      <div class="stat"><span class="k">OUT-OF-CONTROL</span><span id="statOoc" class="v">0.0%</span></div>
+    </div>
+
+    <section class="panel" aria-label="Simulation controls">
+      <p class="desc">
+        Radial multi-core load waveform compared against dotted control limits (UCL, μ, LCL).
+        Move your cursor over the field to scatter dots. Samples exceeding the σ threshold flare amber.
+      </p>
+      <label class="control">
+        <span>Threshold (kσ): <strong id="kVal">3.0σ</strong></span>
+        <input id="kSlider" type="range" min="1.8" max="4.0" step="0.1" value="3.0" />
+      </label>
+      <div class="row">
+        <button id="spikeBtn" type="button" class="btn btn-primary">Inject spike</button>
+        <button id="pauseBtn" type="button" class="btn">Pause</button>
+        <button id="resetBtn" type="button" class="btn">Reset</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="simulation.js"></script>
+</body>
+</html>
